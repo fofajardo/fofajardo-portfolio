@@ -191,51 +191,57 @@ export function getExperienceDisplayItems(list: ExperienceEntry[]): ExperienceGr
 const markdownPosts = Object.entries(import.meta.glob("#content/blog/*.md", { eager: true }));
 
 let _posts: BlogPost[] | null = null;
-export const fetchPosts = async function () {
-  if (_posts) {
+export const fetchPosts = async function (tag?: string) {
+  if (_posts && !tag) {
     return _posts;
   }
 
-  _posts = (
-    await Promise.all(
-      markdownPosts.map(async ([path, resolver]) => {
-        const module = resolver as { metadata: BlogPostMetadata; default: Component };
-        const slug = path.split("/").pop()?.replace(/\.md$/, "") || "";
+  let posts = markdownPosts
+    .reduce((filtered, [path, resolver]) => {
+      const module = resolver as { metadata: BlogPostMetadata; default: Component };
+      const slug = path.split("/").pop()?.replace(/\.md$/, "") || "";
 
-        const dateParts = module.metadata.date.split("-");
-        const year = dateParts[0];
-        const month = dateParts[1];
+      const dateParts = module.metadata.date.split("-");
+      const year = dateParts[0];
+      const month = dateParts[1];
 
-        return {
-          slug,
-          year,
-          month,
-          content: module.default,
-          ...module.metadata
-        } as BlogPost;
-      })
-    )
-  ).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      const post = {
+        slug,
+        year,
+        month,
+        content: module.default,
+        ...module.metadata
+      } as BlogPost;
 
-  return _posts;
+      if (!tag || (tag && post.tags?.includes(tag))) {
+        filtered.push(post);
+      }
+      return filtered;
+    }, [] as BlogPost[])
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  if (!tag) {
+    _posts = posts;
+  }
+  return posts;
 };
 
 let _postsMap: PostsMap | null = null;
-export const fetchPostsMap = async function () {
-  if (_postsMap) {
+export const fetchPostsMap = async function (tag?: string) {
+  if (_postsMap && !tag) {
     return _postsMap;
   }
-  const posts = await fetchPosts();
-  _postsMap = new Map<string, Map<string, Map<string, BlogPost>>>();
+  const posts = await fetchPosts(tag);
+  let postsMap = new Map<string, Map<string, Map<string, BlogPost>>>();
 
   for (const post of posts) {
     const year = post.year;
     const month = post.month;
 
-    let yearMap = _postsMap.get(year);
+    let yearMap = postsMap.get(year);
     if (!yearMap) {
       yearMap = new Map<string, Map<string, BlogPost>>();
-      _postsMap.set(year, yearMap);
+      postsMap.set(year, yearMap);
     }
 
     let monthPosts = yearMap.get(month);
@@ -247,5 +253,8 @@ export const fetchPostsMap = async function () {
     monthPosts.set(post.slug, post);
   }
 
-  return _postsMap;
+  if (!tag) {
+    _postsMap = postsMap;
+  }
+  return postsMap;
 };

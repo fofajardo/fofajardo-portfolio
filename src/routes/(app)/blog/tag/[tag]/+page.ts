@@ -1,10 +1,7 @@
 import type { PageLoad } from "./$types";
 
-export const load: PageLoad = async ({ params, parent }) => {
-  const { posts } = await parent();
-  const filteredPosts = posts.filter((post) => post.tags?.includes(params.tag));
+export const load: PageLoad = async ({ params }) => {
   return {
-    posts: filteredPosts,
     tag: params.tag,
     title: `Posts tagged #${params.tag} - Francis Dominic Fajardo`,
     description: `A collection of blog posts tagged with #${params.tag}.`,
