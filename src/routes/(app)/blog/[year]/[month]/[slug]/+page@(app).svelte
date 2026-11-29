@@ -259,12 +259,12 @@
     width: 100%;
     border-collapse: collapse;
     margin: 1.5em 0;
-    font-size: 0.85em;
+    border-width: 2px;
   }
   .markdown-body :global(th),
   .markdown-body :global(td) {
     padding: 0.45em 0.75em;
-    border-bottom: 1px solid var(--bg-surface-hover);
+    border: none;
     width: auto;
   }
   .markdown-body :global(th) {
@@ -274,7 +274,6 @@
     text-transform: uppercase;
     font-size: 0.8em;
     letter-spacing: 0.05em;
-    text-align: left;
     border-bottom: 2px solid var(--text-main);
   }
   .markdown-body :global(.table-overflow) {
