@@ -106,9 +106,9 @@
 
 <section class="content-layout">
   <article class="blog-article">
-    {#if meta.preview}
-      <div class="blog-preview-container">
-        <img src={meta.preview} alt={meta.title} class="blog-preview-img" />
+    {#if meta.heroImage}
+      <div class="blog-hero-container">
+        <img src={meta.heroImage} alt={meta.title} class="blog-hero-img" />
       </div>
     {/if}
     <div class="markdown-body">
@@ -218,10 +218,10 @@
     color: var(--text-main);
     line-height: 1.6;
   }
-  .blog-preview-container {
+  .blog-hero-container {
     margin: 1em 0;
   }
-  .blog-preview-img,
+  .blog-hero-img,
   .markdown-body :global(p > img) {
     border-radius: 24px;
     width: 100%;

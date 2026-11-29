@@ -16,7 +16,7 @@ export const load: PageLoad = async ({ params }) => {
       title: post.title,
       description: post.description,
       ogType: "article",
-      ogImage: post.ogImage || post.preview || "",
+      ogImage: post.ogImage || post.heroImage || "",
       author: post.author,
       publishedTime: post.date
     };

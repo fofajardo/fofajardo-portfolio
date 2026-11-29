@@ -87,7 +87,7 @@ export type BlogPostMetadata = {
   date: string;
   description?: string;
   tags?: string[];
-  preview?: string;
+  heroImage?: string;
   ogImage?: string;
   author?: string;
   discuss?: {
