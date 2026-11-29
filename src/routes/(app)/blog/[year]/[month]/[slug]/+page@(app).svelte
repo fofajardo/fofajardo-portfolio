@@ -86,6 +86,21 @@
   ]);
 </script>
 
+{#snippet heroContainer()}
+  {@const heroPositionStyle = meta.heroPosition ? `object-position: ${meta.heroPosition};` : ""}
+  {@const heroHeightStyle = meta.heroHeight ? `height: ${meta.heroHeight};` : ""}
+  {#if meta.heroImage}
+    <div class="blog-hero-container">
+      <img
+        src={meta.heroImage}
+        alt={meta.heroAlt ?? meta.title}
+        class="blog-hero-img"
+        style={heroPositionStyle + heroHeightStyle}
+      />
+    </div>
+  {/if}
+{/snippet}
+
 <div class="heading-container">
   <HeroArt type="blog" />
   <div class="heading-content">
@@ -106,11 +121,7 @@
 
 <section class="content-layout">
   <article class="blog-article">
-    {#if meta.heroImage}
-      <div class="blog-hero-container">
-        <img src={meta.heroImage} alt={meta.title} class="blog-hero-img" />
-      </div>
-    {/if}
+    {@render heroContainer()}
     <div class="markdown-body">
       <Content />
     </div>
